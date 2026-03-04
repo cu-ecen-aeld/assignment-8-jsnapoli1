@@ -1,0 +1,8 @@
+config BR2_PACKAGE_AESDCHAR
+	bool "aesdchar"
+	depends on BR2_LINUX_KERNEL
+	help
+	  Builds and installs the aesdchar kernel module from the
+	  assignments-3-and-later repository.  The module provides
+	  /dev/aesdchar, a circular-buffer character device used by
+	  the aesdsocket server in assignment 8.
