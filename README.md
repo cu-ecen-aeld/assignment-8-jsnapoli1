@@ -47,5 +47,7 @@ It also contains instructions related to modifying your buildroot project to use
 - `8e81dc5` — Update AESD_ASSIGNMENTS_VERSION to include assignment 8 kernel driver work
 - `464f040` — Update AESDCHAR_VERSION to include assignment 8 kernel driver work
 
-### Codex Links:
-https://chatgpt.com/s/cd_69928af6840c819186a4e668113ca0b0
+### Claude Links:
+- https://claude.ai/code/session_01JNQq2fiJRBA7gwvq9NSum3
+- https://claude.ai/code/session_015KZC6uMrbAwftFkdj2zFfy
+- https://claude.ai/code/session_01JdY1uvFK5zb3b5EmYxU2mp
