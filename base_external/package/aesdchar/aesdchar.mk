@@ -4,7 +4,7 @@
 #
 ##############################################################
 
-AESDCHAR_VERSION = a0e2040ebe68f4d7fdb79219223b96dd336fbe20
+AESDCHAR_VERSION = 6bf21933a0493c7213f12519ddfd32c25d3961ad
 AESDCHAR_SITE = git@github.com:cu-ecen-aeld/assignments-3-and-later-jsnapoli1.git
 AESDCHAR_SITE_METHOD = git
 AESDCHAR_GIT_SUBMODULES = YES
