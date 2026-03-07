@@ -17,7 +17,7 @@ AESD_ASSIGNMENTS_GIT_SUBMODULES = YES
 # - Build server/aesdsocket so the executable matches the target architecture.
 define AESD_ASSIGNMENTS_BUILD_CMDS
 	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/finder-app all
-	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/server all
+	$(MAKE) $(TARGET_CONFIGURE_OPTS) USE_AESD_CHAR_DEVICE=1 -C $(@D)/server all
 endef
 
 # Pseudocode Block 3: stage runtime assets into rootfs.

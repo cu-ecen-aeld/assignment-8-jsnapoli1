@@ -1,0 +1,25 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        echo "Loading aesdchar driver..."
+        modprobe aesdchar || insmod /lib/modules/$(uname -r)/extra/aesdchar.ko
+        # Create device node if not auto-created by devtmpfs
+        if [ ! -e /dev/aesdchar ]; then
+            major=$(awk '$2=="aesdchar" {print $1}' /proc/devices)
+            if [ -n "$major" ]; then
+                mknod /dev/aesdchar c "$major" 0
+                chmod 666 /dev/aesdchar
+            fi
+        fi
+        ;;
+    stop)
+        echo "Unloading aesdchar driver..."
+        rmmod aesdchar
+        [ -e /dev/aesdchar ] && rm -f /dev/aesdchar
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
