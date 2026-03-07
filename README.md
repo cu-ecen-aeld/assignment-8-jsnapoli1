@@ -30,5 +30,22 @@ It also contains instructions related to modifying your buildroot project to use
 ### Work log (hash + date)
 - `d5fc178` — 2026-02-14 — Implemented assignment 5 part 1 package, QEMU forwarding, and technical planning/review documentation.
 
+## Assignment 8 Summary
+
+### Architecture-level updates
+- Created a new `aesdchar` Buildroot package (`base_external/package/aesdchar/`) that builds the `aesd-char-driver` kernel module using Buildroot's `kernel-module` infrastructure. The module provides `/dev/aesdchar`, a circular-buffer character device.
+- Added an init script `S98aesdchar` that loads the kernel module at boot via `modprobe` (with `insmod` fallback) and creates the device node via `mknod` if devtmpfs does not auto-create it.
+- Updated the `aesd-assignments` package build to pass `USE_AESD_CHAR_DEVICE=1` when compiling the server, so `aesdsocket` reads/writes `/dev/aesdchar` instead of `/var/tmp/aesdsocketdata`.
+- Wired the new `aesdchar` package into the external tree (`Config.in`, `aesd_qemu_defconfig` with `BR2_PACKAGE_AESDCHAR=y`).
+- Pinned both `aesd-assignments` and `aesdchar` packages to commit `6bf21933a0493c7213f12519ddfd32c25d3961ad` for reproducible builds.
+- Boot ordering: `S98aesdchar` loads the driver, then `S99aesdsocket` starts the daemon — ensuring `/dev/aesdchar` is available before `aesdsocket` opens it.
+
+### Work log (hash + date)
+- `91128d4` — buildroot: add PLAN.md for assignment 8 integration
+- `599190f` — buildroot: add aesdchar kernel module package and install
+- `3b625c7` — buildroot: update aesdsocket package with USE_AESD_CHAR_DEVICE=1
+- `8e81dc5` — Update AESD_ASSIGNMENTS_VERSION to include assignment 8 kernel driver work
+- `464f040` — Update AESDCHAR_VERSION to include assignment 8 kernel driver work
+
 ### Codex Links:
 https://chatgpt.com/s/cd_69928af6840c819186a4e668113ca0b0
